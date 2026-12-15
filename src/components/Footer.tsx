@@ -99,7 +99,7 @@ const Footer = () => {
 
         <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-7 text-[11px] tracking-[0.08em] text-stone sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} 디자인크림 (DESIGN CREAM). All rights reserved.</p>
-          <p className="uppercase tracking-[0.24em] text-stone/70">Seoul · Nowon-gu</p>
+          <p className="uppercase tracking-[0.24em] text-stone/70">Apartment interior studio</p>
         </div>
       </div>
     </footer>
