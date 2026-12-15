@@ -1012,7 +1012,7 @@ export const portfolioProjects: PortfolioProject[] = [
     "pyeongLabel": "32평",
     "family": "신혼부부",
     "period": "2024.05",
-    "description": "강서구 등촌동 강서구 등촌동 아파트 32평 아파트 시공 현장",
+    "description": "강서구 등촌동 아파트 32평 아파트 시공 현장",
     "concept": null,
     "highlights": [
       "대면형주방",
@@ -2003,7 +2003,7 @@ export const portfolioProjects: PortfolioProject[] = [
     "pyeongLabel": "25평",
     "family": null,
     "period": "2022.02",
-    "description": "송파구 삼전동 송파구 삼전동 복층빌라 25평 빌라/연립 시공 현장",
+    "description": "송파구 삼전동 복층빌라 25평 빌라/연립 시공 현장",
     "concept": null,
     "highlights": [
       "복층",
@@ -2173,7 +2173,7 @@ export const portfolioProjects: PortfolioProject[] = [
     "pyeongLabel": "면적 미기재",
     "family": null,
     "period": "2021.10 ~ 2022.02",
-    "description": "양주시 양주 단독주택 단독주택 시공 현장",
+    "description": "양주시 양주 단독주택 시공 현장",
     "concept": null,
     "highlights": [],
     "previewStory": null,
