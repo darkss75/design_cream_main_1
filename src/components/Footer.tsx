@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 
 const Footer = () => {
   return (
-    <footer className="bg-espresso text-ivory">
+    <footer className="border-t border-white/10 bg-espresso text-ivory">
       <div className="container-custom py-16 md:py-20">
         <div className="grid gap-12 md:grid-cols-12">
           {/* Wordmark */}

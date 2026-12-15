@@ -61,6 +61,7 @@
     @apply font-serif font-normal;
     letter-spacing: -0.01em;
     text-wrap: balance;
+    word-break: keep-all;
   }
 
   p {
@@ -111,10 +112,12 @@
 
   .section-title {
     @apply font-serif text-[clamp(1.9rem,4.4vw,3.1rem)] font-normal leading-[1.22] tracking-editorial;
+    word-break: keep-all;
   }
 
   .section-subtitle {
     @apply font-serif text-[clamp(1.5rem,2.6vw,2.1rem)] font-normal leading-[1.35] tracking-editorial;
+    word-break: keep-all;
   }
 
   .body-copy {
@@ -171,7 +174,7 @@
 
   /* 유리질(글래스) 아이보리 바 */
   .glass-ivory {
-    @apply border-b border-hairline bg-ivory/90 backdrop-blur-xl;
+    @apply border-b border-hairline bg-ivory/95 backdrop-blur-xl;
   }
 }
 

@@ -194,6 +194,23 @@ const Services = () => {
                 </p>
               </li>
             ))}
+
+            <li className="border-b border-r border-hairline bg-espresso p-6 text-ivory">
+              <span className="text-[10px] uppercase tracking-[0.24em] text-bronze-light">
+                Start
+              </span>
+              <h3 className="mt-4 font-serif text-base">첫 상담은 무료입니다</h3>
+              <p className="mt-2 break-keep text-[12px] leading-[1.85] text-stone-light">
+                현장 방문 상담으로 예산과 일정을 함께 정리합니다.
+              </p>
+              <Link
+                to="/contact"
+                className="mt-4 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-ivory transition-colors hover:text-bronze-light"
+              >
+                상담 신청
+                <ArrowRight className="h-3 w-3" />
+              </Link>
+            </li>
           </ol>
         </div>
       </section>

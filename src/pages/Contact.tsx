@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import PageHeader from "@/components/PageHeader";
-import { ArrowUpRight, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Mail, Phone } from "lucide-react";
 import emailjs from "@emailjs/browser";
 
 const fieldClass =
@@ -168,17 +168,24 @@ const Contact = () => {
                     <label htmlFor="preferredContact" className={labelClass}>
                       선호 연락 방법
                     </label>
-                    <select
-                      id="preferredContact"
-                      name="preferredContact"
-                      value={formData.preferredContact}
-                      onChange={handleChange}
-                      className="h-auto w-full appearance-none rounded-none border-x-0 border-t-0 border-b border-hairline bg-transparent py-3 text-[14px] text-ink focus:border-bronze focus:outline-none"
-                    >
-                      <option value="전화">전화</option>
-                      <option value="문자">문자</option>
-                      <option value="이메일">이메일</option>
-                    </select>
+                    <div className="relative">
+                      <select
+                        id="preferredContact"
+                        name="preferredContact"
+                        value={formData.preferredContact}
+                        onChange={handleChange}
+                        className="h-auto w-full appearance-none rounded-none border-x-0 border-t-0 border-b border-hairline bg-transparent py-3 pr-6 text-[14px] text-ink focus:border-bronze focus:outline-none"
+                      >
+                        <option value="전화">전화</option>
+                        <option value="문자">문자</option>
+                        <option value="이메일">이메일</option>
+                      </select>
+                      <ChevronDown
+                        className="pointer-events-none absolute right-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-stone"
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
+                    </div>
                   </div>
                 </div>
 

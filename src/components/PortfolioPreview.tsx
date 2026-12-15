@@ -68,7 +68,7 @@ const PortfolioPreview = () => {
                 <h3 className="font-serif text-lg leading-snug text-ink transition-colors duration-300 group-hover:text-bronze-dark sm:text-xl">
                   {project.complexName}
                 </h3>
-                <span className="shrink-0 text-[11px] tracking-[0.18em] text-bronze">
+                <span className="shrink-0 text-[11px] tracking-[0.12em] text-bronze">
                   {project.period}
                 </span>
               </div>
@@ -85,12 +85,9 @@ const PortfolioPreview = () => {
           ))}
         </div>
 
-        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-hairline pt-8 sm:flex-row sm:items-center">
-          <p className="text-[12px] leading-[1.9] text-stone break-keep">
-            네이버 블로그에 기록된 실제 시공 현장을 사진과 이야기로 정리했습니다.
-          </p>
-          <Link to="/portfolio" className="link-line shrink-0">
-            포트폴리오 전체보기
+        <div className="mt-16 flex justify-center">
+          <Link to="/portfolio" className="pill-outline px-8 py-3.5">
+            포트폴리오 전체보기 ({portfolioCount}곳)
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
