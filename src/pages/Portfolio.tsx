@@ -102,9 +102,9 @@ const Portfolio = () => {
               { value: portfolioPhotoTotal.toLocaleString("ko-KR"), label: "현장 사진" },
               { value: portfolioYearRange, label: "시공 연도" },
             ].map((stat) => (
-              <div key={stat.label} className="rounded-lg bg-white/60 py-5 ring-1 ring-gold/15">
-                <p className="font-serif text-2xl text-gold-dark md:text-3xl">{stat.value}</p>
-                <p className="mt-1 text-xs text-muted-foreground md:text-sm">{stat.label}</p>
+              <div key={stat.label} className="rounded-lg bg-white/60 px-2 py-5 ring-1 ring-gold/15">
+                <p className="font-serif text-lg text-gold-dark md:text-3xl">{stat.value}</p>
+                <p className="mt-1 text-[11px] text-muted-foreground md:text-sm">{stat.label}</p>
               </div>
             ))}
           </div>
