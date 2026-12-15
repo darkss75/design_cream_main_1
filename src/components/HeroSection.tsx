@@ -77,14 +77,15 @@ const HeroSection = () => {
       ))}
 
       {/* Cinematic overlays */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-espresso/85 via-espresso/45 to-espresso/15" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-espresso/75 via-transparent to-espresso/25" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-espresso/90 via-espresso/55 to-espresso/15" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-espresso/70 via-espresso/20 to-transparent" />
 
       {/* Editorial content */}
       <div className="relative z-10 flex h-full flex-col">
         <div className="flex flex-1 items-end pb-28 pt-32 sm:items-center sm:pb-24">
           <div className="container-custom">
-            <div key={currentSlide} className="max-w-2xl text-white">
+            <div key={currentSlide} className="max-w-2xl text-white [text-shadow:0_1px_28px_rgba(10,9,8,0.45)]">
               <p className="flex animate-fade-in items-center gap-3 text-[11px] font-medium uppercase tracking-[0.32em] text-ivory/80 opacity-0 [animation-delay:80ms]">
                 <span className="h-px w-8 bg-bronze-light/70" />
                 {slide.kicker}
