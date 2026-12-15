@@ -88,18 +88,16 @@ const PortfolioDialog = ({ project, open, onOpenChange }: PortfolioDialogProps) 
       <DialogContent className="w-[calc(100vw-1.25rem)] max-w-5xl max-h-[92vh] gap-0 overflow-y-auto border-gold/20 bg-cream-light p-0 sm:rounded-xl [&>button]:right-3 [&>button]:top-3 [&>button]:z-30 [&>button]:rounded-full [&>button]:bg-white/95 [&>button]:p-2 [&>button]:text-foreground [&>button]:opacity-100 [&>button]:shadow-md [&>button]:hover:bg-white">
         <div className="grid md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           {/* Gallery */}
-          <div className="bg-neutral-900">
-            <div className="relative">
-              <div className="aspect-[4/3] w-full">
-                <PortfolioImage
-                  key={currentImage ?? "empty"}
-                  src={currentImage}
-                  alt={`${project.complexName} ${project.pyeongLabel} 시공 사진 ${safeIndex + 1}`}
-                  label={`${project.complexName}\n사진은 네이버 블로그에서 보실 수 있습니다`}
-                  loading="eager"
-                  className="h-full w-full object-contain"
-                />
-              </div>
+          <div className="flex flex-col bg-neutral-900">
+            <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[320px] md:flex-1">
+              <PortfolioImage
+                key={currentImage ?? "empty"}
+                src={currentImage}
+                alt={`${project.complexName} ${project.pyeongLabel} 시공 사진 ${safeIndex + 1}`}
+                label={`${project.complexName}\n사진은 네이버 블로그에서 보실 수 있습니다`}
+                loading="eager"
+                className="absolute inset-0 h-full w-full object-contain"
+              />
 
               {total > 1 && (
                 <>
@@ -127,7 +125,7 @@ const PortfolioDialog = ({ project, open, onOpenChange }: PortfolioDialogProps) 
             </div>
 
             {total > 1 && (
-              <div className="flex gap-2 overflow-x-auto bg-black/80 p-3">
+              <div className="flex shrink-0 gap-2 overflow-x-auto bg-black/80 p-3">
                 {gallery.map((image, i) => (
                   <button
                     key={`${project.id}-${i}`}
