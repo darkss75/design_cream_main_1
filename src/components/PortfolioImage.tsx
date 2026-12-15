@@ -28,11 +28,13 @@ const PortfolioImage = ({
     return (
       <div
         className={cn(
-          "flex h-full w-full items-center justify-center bg-cream-dark text-center",
+          "flex h-full w-full items-center justify-center bg-ivory-deep text-center",
           className,
         )}
       >
-        <span className="whitespace-pre-line px-3 text-xs leading-relaxed text-muted-foreground">{label}</span>
+        <span className="whitespace-pre-line px-3 text-[11px] leading-relaxed tracking-[0.06em] text-stone">
+          {label}
+        </span>
       </div>
     );
   }

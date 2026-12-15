@@ -1,15 +1,17 @@
-
-import { NavLink } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight, Plus } from "lucide-react";
+import PageHeader from "@/components/PageHeader";
+import { serviceImages } from "@/data/serviceMedia";
 
 const servicesList = [
   {
-    id: 1,
+    id: "01",
     title: "전체 시공",
+    english: "Full renovation",
     description:
-      "바닥, 벽, 천장, 주방, 욕실 등 주거 공간 전체를 새롭게 디자인하고 시공합니다. 고객의 라이프스타일과 취향을 정확히 반영하여 모든 공간을 조화롭게 연결합니다.",
-    image: "https://images.unsplash.com/photo-1604014237800-1c9102c219da?q=80&w=2069",
+      "바닥, 벽, 천장, 주방, 욕실 등 주거 공간 전체를 새롭게 디자인하고 시공합니다. 고객의 라이프스타일과 취향을 정확히 반영해 모든 공간을 조화롭게 연결합니다.",
+    image: serviceImages.full,
+    alt: "디자인크림 전체 시공 사례",
     features: [
       "공간 전체의 디자인 컨셉 기획 및 설계",
       "바닥재, 벽지, 조명 등 모든 마감재 시공",
@@ -19,11 +21,13 @@ const servicesList = [
     ],
   },
   {
-    id: 2,
+    id: "02",
     title: "부분 리모델링",
+    english: "Partial remodel",
     description:
-      "주방, 거실, 욕실 등 특정 공간만을 집중적으로 개선하는 맞춤형 리모델링 서비스입니다. 기존 공간의 장점은 유지하면서 필요한 부분만 효율적으로 변화시킵니다.",
-    image: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=2070",
+      "주방, 거실, 욕실 등 특정 공간만을 집중적으로 개선하는 맞춤형 리모델링입니다. 기존 공간의 장점은 살리고, 필요한 부분만 효율적으로 바꿉니다.",
+    image: serviceImages.kitchen,
+    alt: "디자인크림 부분 리모델링 사례",
     features: [
       "주방 리모델링 (싱크대, 가전 배치 최적화)",
       "욕실 리모델링 (방수, 타일, 위생기구)",
@@ -33,11 +37,13 @@ const servicesList = [
     ],
   },
   {
-    id: 3,
+    id: "03",
     title: "인테리어 컨설팅",
+    english: "Consulting",
     description:
-      "전문가의 시선으로 현재 공간을 분석하고, 개선 방향과 스타일링 아이디어를 제안합니다. 자신의 공간을 어떻게 꾸며야 할지 고민되는 분들에게 최적의 솔루션을 제공합니다.",
-    image: "https://images.unsplash.com/photo-1618221118493-9cfa1a1c00da?q=80&w=2832",
+      "전문가의 시선으로 현재 공간을 분석하고, 개선 방향과 스타일링 아이디어를 제안합니다. 어떻게 꾸며야 할지 고민되는 분께 가장 필요한 서비스입니다.",
+    image: serviceImages.consulting,
+    alt: "디자인크림 인테리어 컨설팅 사례",
     features: [
       "공간 분석 및 문제점 진단",
       "디자인 방향성 제안",
@@ -49,48 +55,20 @@ const servicesList = [
 ];
 
 const processList = [
-  {
-    title: "초기 미팅",
-    description: "고객의 니즈와 예산, 색상 취향을 파악합니다.",
-    icon: "📋",
-  },
-  {
-    title: "디자인 제안",
-    description: "고객 요구사항을 반영한 디자인 컨셉을 제안합니다.",
-    icon: "✏️",
-  },
-  {
-    title: "견적 및 계약",
-    description: "투명한 견적을 제공하고 계약을 진행합니다.",
-    icon: "📝",
-  },
-  {
-    title: "공정별 시공 계획",
-    description: "체계적인 공정 계획으로 효율적인 시공을 준비합니다.",
-    icon: "🔧",
-  },
-  {
-    title: "시공 진행",
-    description: "각 공정별 충분한 시간을 두고 꼼꼼하게 시공합니다.",
-    icon: "🏗️",
-  },
-  {
-    title: "품질 검수",
-    description: "완공 전 고객과 함께 품질을 꼼꼼히 체크합니다.",
-    icon: "🔍",
-  },
-  {
-    title: "완공 및 AS",
-    description: "완공 후에도 책임감 있는 AS 서비스를 제공합니다.",
-    icon: "🏠",
-  },
+  { title: "초기 미팅", description: "고객의 니즈와 예산, 색상 취향을 파악합니다." },
+  { title: "디자인 제안", description: "요구사항을 반영한 디자인 컨셉을 제안합니다." },
+  { title: "견적 및 계약", description: "투명한 견적을 제공하고 계약을 진행합니다." },
+  { title: "공정별 계획", description: "체계적인 공정 계획으로 시공을 준비합니다." },
+  { title: "시공 진행", description: "각 공정에 충분한 시간을 두고 꼼꼼하게 시공합니다." },
+  { title: "품질 검수", description: "완공 전 고객과 함께 품질을 확인합니다." },
+  { title: "완공 및 AS", description: "완공 후에도 책임감 있는 AS를 제공합니다." },
 ];
 
 const faqList = [
   {
     question: "인테리어 공사 기간은 얼마나 소요되나요?",
     answer:
-      "공사 범위와 규모에 따라 다르지만, 일반적으로 아파트 전체 시공의 경우 약 4-6주, 부분 리모델링은 2-3주 정도 소요됩니다. 정확한 일정은 초기 상담 시 자세히 안내해 드립니다.",
+      "공사 범위와 규모에 따라 다르지만, 일반적으로 아파트 전체 시공의 경우 약 4–6주, 부분 리모델링은 2–3주 정도 소요됩니다. 정확한 일정은 초기 상담 시 자세히 안내해 드립니다.",
   },
   {
     question: "견적은 어떻게 산출되나요?",
@@ -116,120 +94,143 @@ const faqList = [
 
 const Services = () => {
   return (
-    <main className="pt-20">
-      {/* Hero Section */}
-      <section className="bg-cream-light py-20 md:py-32">
-        <div className="container-custom">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif mb-6">서비스 안내</h1>
-            <p className="text-xl text-muted-foreground">
-              디자인크림이 제공하는 전문적인 인테리어 서비스를 소개합니다
-            </p>
-          </div>
-        </div>
-      </section>
+    <main>
+      <PageHeader
+        eyebrow="Services"
+        title={
+          <>
+            고객의 라이프스타일에
+            <br className="hidden sm:block" /> 맞춘 인테리어
+          </>
+        }
+        description="전체 시공부터 부분 리모델링, 컨설팅까지. 18년의 경험으로 고객님의 공간에 가장 잘 맞는 방법을 찾아드립니다."
+      />
 
-      {/* Services Overview */}
-      <section className="py-16 md:py-24 bg-white">
-        <div className="container-custom">
-          <div className="max-w-3xl mx-auto text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-serif mb-6">
-              고객의 <span className="text-gold">라이프스타일</span>에 맞춘 맞춤형 서비스
-            </h2>
-            <p className="text-lg text-muted-foreground">
-              디자인크림은 18년의 경험을 바탕으로 고객님의 니즈에 완벽하게 부합하는 
-              다양한 인테리어 서비스를 제공합니다. 전체 시공부터 부분 리모델링, 전문적인 
-              컨설팅까지, 고객님의 공간을 위한 최상의 솔루션을 찾아드립니다.
-            </p>
-          </div>
-
-          <div className="space-y-24">
-            {servicesList.map((service, index) => (
+      {/* Services list */}
+      <section className="section-padding bg-paper">
+        <div className="container-custom space-y-20 md:space-y-28">
+          {servicesList.map((service, index) => (
+            <article
+              key={service.id}
+              className="grid items-center gap-10 md:grid-cols-12 md:gap-14"
+            >
               <div
-                key={service.id}
-                className={`grid md:grid-cols-2 gap-12 items-center ${
-                  index % 2 === 1 ? "md:flex-row-reverse" : ""
-                }`}
+                className={`md:col-span-7 ${index % 2 === 1 ? "md:order-2" : ""}`}
               >
-                <div className={index % 2 === 1 ? "md:order-2" : ""}>
-                  <div className="aspect-[4/3] overflow-hidden rounded-lg shadow-lg">
-                    <img
-                      src={service.image}
-                      alt={service.title}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                </div>
-                <div className={index % 2 === 1 ? "md:order-1" : ""}>
-                  <h3 className="text-2xl md:text-3xl font-serif mb-4">{service.title}</h3>
-                  <p className="text-muted-foreground mb-6 leading-relaxed">
-                    {service.description}
-                  </p>
-                  <div className="space-y-3">
-                    {service.features.map((feature, i) => (
-                      <div key={i} className="flex items-start">
-                        <div className="text-gold mr-3 mt-1">✓</div>
-                        <p>{feature}</p>
-                      </div>
-                    ))}
-                  </div>
+                <div className="aspect-[4/3] overflow-hidden bg-ivory-deep">
+                  <img
+                    src={service.image}
+                    alt={service.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
                 </div>
               </div>
-            ))}
-          </div>
+
+              <div className={`md:col-span-5 ${index % 2 === 1 ? "md:order-1" : ""}`}>
+                <div className="flex items-baseline gap-3">
+                  <span className="font-display text-sm tracking-[0.2em] text-bronze">
+                    {service.id}
+                  </span>
+                  <span className="h-px flex-1 bg-hairline" />
+                  <span className="text-[10px] uppercase tracking-[0.24em] text-stone">
+                    {service.english}
+                  </span>
+                </div>
+
+                <h2 className="mt-5 font-serif text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[1.3] tracking-editorial">
+                  {service.title}
+                </h2>
+                <p className="mt-5 break-keep text-[13px] leading-[1.95] text-stone">
+                  {service.description}
+                </p>
+
+                <ul className="mt-7 divide-y divide-hairline border-y border-hairline">
+                  {service.features.map((feature) => (
+                    <li
+                      key={feature}
+                      className="flex items-start gap-3 py-2.5 text-[13px] leading-relaxed text-ink-soft break-keep"
+                    >
+                      <span className="mt-2 h-px w-4 shrink-0 bg-bronze/70" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
-      {/* Process Timeline */}
-      <section className="py-16 md:py-24 bg-cream">
+      {/* Process */}
+      <section className="section-padding bg-ivory">
         <div className="container-custom">
-          <h2 className="section-title">프로세스</h2>
-          <p className="text-center text-muted-foreground mb-16 max-w-2xl mx-auto">
-            디자인크림은 체계적인 프로세스를 통해 고객님의 소중한 공간을 
-            아름답고 실용적으로 변화시켜 드립니다.
-          </p>
+          <div className="flex flex-col gap-6 border-b border-hairline pb-8 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <div className="flex items-center gap-3">
+                <span className="h-px w-8 bg-bronze/60" />
+                <p className="eyebrow">Process</p>
+              </div>
+              <h2 className="section-title mt-6">진행 과정</h2>
+            </div>
+            <p className="max-w-sm break-keep text-[13px] leading-[1.95] text-stone md:text-right">
+              체계적인 일곱 단계로, 소중한 공간을 아름답고 실용적으로 바꿉니다.
+            </p>
+          </div>
 
-          <div className="max-w-4xl mx-auto">
-            <div className="relative">
-              {/* Timeline line */}
-              <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gold/30 z-0"></div>
+          <ol className="mt-10 grid border-l border-t border-hairline sm:grid-cols-2 lg:grid-cols-4">
+            {processList.map((process, index) => (
+              <li
+                key={process.title}
+                className="group border-b border-r border-hairline p-6 transition-colors duration-500 hover:bg-paper"
+              >
+                <span className="font-display text-xl tracking-[0.16em] text-bronze/70 transition-colors group-hover:text-bronze">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-4 font-serif text-base text-ink">{process.title}</h3>
+                <p className="mt-2 break-keep text-[12px] leading-[1.85] text-stone">
+                  {process.description}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-              {/* Timeline items */}
-              <div className="space-y-12">
-                {processList.map((process, index) => (
-                  <div key={index} className="relative z-10">
-                    <div
-                      className={`flex items-center ${
-                        index % 2 === 0 ? "flex-row" : "flex-row-reverse"
-                      }`}
-                    >
-                      {/* Timeline content */}
-                      <div className="w-5/12">
-                        <div
-                          className={`bg-white p-6 rounded-lg shadow-md ${
-                            index % 2 === 0 ? "text-right mr-8" : "ml-8"
-                          }`}
-                        >
-                          <h3 className="text-xl font-serif mb-2">
-                            {process.title}
-                          </h3>
-                          <p className="text-muted-foreground">
-                            {process.description}
-                          </p>
-                        </div>
-                      </div>
+      {/* FAQ */}
+      <section className="section-padding bg-paper">
+        <div className="container-custom">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-4">
+              <p className="eyebrow">FAQ</p>
+              <h2 className="section-subtitle mt-5">자주 묻는 질문</h2>
+              <p className="mt-5 max-w-xs break-keep text-[13px] leading-[1.95] text-stone">
+                궁금한 점이 더 있으시면 전화나 이메일로 편하게 문의해 주세요.
+              </p>
+              <Link to="/contact" className="link-line mt-7">
+                문의하기
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
 
-                      {/* Timeline icon */}
-                      <div className="w-2/12 flex justify-center">
-                        <div className="w-12 h-12 bg-gold rounded-full flex items-center justify-center text-white text-xl shadow-lg">
-                          {process.icon}
-                        </div>
-                      </div>
-
-                      {/* Empty space for alternate layout */}
-                      <div className="w-5/12"></div>
-                    </div>
-                  </div>
+            <div className="lg:col-span-7 lg:col-start-6">
+              <div className="divide-y divide-hairline border-y border-hairline">
+                {faqList.map((faq) => (
+                  <details key={faq.question} className="group">
+                    <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
+                      <span className="text-[14px] leading-relaxed text-ink break-keep">
+                        {faq.question}
+                      </span>
+                      <Plus
+                        className="mt-1 h-4 w-4 shrink-0 text-bronze transition-transform duration-300 group-open:rotate-45"
+                        strokeWidth={1.5}
+                      />
+                    </summary>
+                    <p className="pb-6 pr-8 break-keep text-[13px] leading-[1.95] text-stone">
+                      {faq.answer}
+                    </p>
+                  </details>
                 ))}
               </div>
             </div>
@@ -237,66 +238,25 @@ const Services = () => {
         </div>
       </section>
 
-      {/* FAQ Section */}
-      <section className="py-16 md:py-24 bg-white">
+      {/* CTA */}
+      <section className="bg-espresso py-20 text-ivory md:py-24">
         <div className="container-custom">
-          <h2 className="section-title">자주 묻는 질문</h2>
-          <div className="max-w-3xl mx-auto">
-            <div className="space-y-6">
-              {faqList.map((faq, index) => (
-                <div
-                  key={index}
-                  className="bg-cream-light rounded-lg overflow-hidden"
-                >
-                  <details className="group">
-                    <summary className="flex justify-between items-center p-6 cursor-pointer font-medium">
-                      <span>{faq.question}</span>
-                      <span className="transition-transform group-open:rotate-180">
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="24"
-                          height="24"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <path d="m6 9 6 6 6-6" />
-                        </svg>
-                      </span>
-                    </summary>
-                    <div className="p-6 pt-0 text-muted-foreground">
-                      {faq.answer}
-                    </div>
-                  </details>
-                </div>
-              ))}
+          <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+            <div className="max-w-xl">
+              <p className="eyebrow-light">Consultation</p>
+              <h2 className="mt-5 font-serif text-[clamp(1.7rem,3.6vw,2.5rem)] font-light leading-[1.3] tracking-editorial">
+                우리 집에 맞는 방법이
+                <br className="hidden sm:block" /> 궁금하시다면
+              </h2>
+              <p className="mt-5 max-w-md break-keep text-[13px] leading-[1.95] text-stone-light">
+                무료 상담을 통해 공간에 맞는 최적의 인테리어 솔루션을 찾아드립니다.
+              </p>
             </div>
+            <Link to="/contact" className="pill-bronze shrink-0 px-8 py-3.5">
+              무료 상담 신청하기
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
-        </div>
-      </section>
-
-      {/* Call to Action */}
-      <section className="bg-gold-dark py-16 text-white">
-        <div className="container-custom text-center">
-          <h2 className="text-3xl md:text-4xl font-serif mb-6">
-            디자인크림과 함께 새로운 공간을 만들어보세요
-          </h2>
-          <p className="text-lg mb-8 opacity-90 max-w-2xl mx-auto">
-            무료 상담을 통해 당신의 공간에 맞는 최적의 인테리어 솔루션을 찾아드립니다.
-            지금 바로 문의하세요.
-          </p>
-          <Button
-            asChild
-            size="lg"
-            className="bg-white text-gold-dark hover:bg-white/90"
-          >
-            <NavLink to="/contact" className="flex items-center gap-2">
-              무료 상담 신청하기 <ArrowRight size={16} />
-            </NavLink>
-          </Button>
         </div>
       </section>
     </main>

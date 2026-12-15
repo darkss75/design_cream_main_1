@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Search } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Search, ArrowRight } from "lucide-react";
 import PortfolioCard from "@/components/PortfolioCard";
 import PortfolioDialog from "@/components/PortfolioDialog";
+import PageHeader from "@/components/PageHeader";
 import {
   portfolioCount,
   portfolioPhotoTotal,
@@ -36,6 +36,12 @@ const filters: Filter[] = [
 ];
 
 const PAGE_SIZE = 18;
+
+const stats = [
+  { value: `${portfolioCount}`, unit: "곳", label: "실제 시공 사례" },
+  { value: portfolioPhotoTotal.toLocaleString("ko-KR"), unit: "장", label: "현장 사진" },
+  { value: portfolioYearRange, unit: "", label: "시공 연도" },
+];
 
 const Portfolio = () => {
   const [activeFilter, setActiveFilter] = useState("all");
@@ -80,52 +86,60 @@ const Portfolio = () => {
   };
 
   return (
-    <main className="pt-20">
-      {/* Hero */}
-      <section className="bg-cream-light py-20 md:py-28">
-        <div className="container-custom">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="mb-4 text-xs font-medium uppercase tracking-[0.3em] text-gold">
-              Portfolio
-            </p>
-            <h1 className="text-4xl font-serif md:text-5xl lg:text-6xl">포트폴리오</h1>
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground break-keep">
-              디자인크림이 18년 동안 직접 만나고, 함께 지어온 집들입니다.
-              <br className="hidden md:block" />
-              네이버 블로그에 차곡차곡 기록해 온 실제 시공 현장을 사진과 이야기로 만나보세요.
-            </p>
-          </div>
+    <main>
+      <PageHeader
+        eyebrow="Portfolio"
+        title={
+          <>
+            18년 동안 지어온 집들,
+            <br className="hidden sm:block" /> 사진으로 남긴 기록
+          </>
+        }
+        description="네이버 블로그에 기록해 온 실제 시공 현장을 사진과 이야기로 정리했습니다."
+      />
 
-          <div className="mx-auto mt-12 grid max-w-3xl grid-cols-3 gap-4 text-center">
-            {[
-              { value: `${portfolioCount}곳`, label: "실제 시공 사례" },
-              { value: portfolioPhotoTotal.toLocaleString("ko-KR"), label: "현장 사진" },
-              { value: portfolioYearRange, label: "시공 연도" },
-            ].map((stat) => (
-              <div key={stat.label} className="rounded-lg bg-white/60 px-2 py-5 ring-1 ring-gold/15">
-                <p className="font-serif text-lg text-gold-dark md:text-3xl">{stat.value}</p>
-                <p className="mt-1 text-[11px] text-muted-foreground md:text-sm">{stat.label}</p>
+      {/* Stats */}
+      <section className="border-b border-hairline bg-ivory">
+        <div className="container-custom">
+          <dl className="grid grid-cols-3 divide-x divide-hairline">
+            {stats.map((stat) => (
+              <div
+                key={stat.label}
+                className="flex flex-col px-4 py-7 first:pl-0 last:pr-0 sm:px-8"
+              >
+                <dt className="order-2 mt-3 text-[10px] uppercase tracking-[0.22em] text-stone">
+                  {stat.label}
+                </dt>
+                <dd className="order-1 font-display text-[clamp(1.6rem,4vw,2.6rem)] leading-none text-ink">
+                  {stat.value}
+                  {stat.unit ? (
+                    <span className="ml-1 font-sans text-[11px] tracking-[0.1em] text-stone">
+                      {stat.unit}
+                    </span>
+                  ) : null}
+                </dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
       {/* Gallery */}
-      <section className="bg-white py-14 md:py-20">
+      <section className="bg-paper py-14 md:py-20">
         <div className="container-custom">
-          {/* Filters */}
-          <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          {/* Filters + search */}
+          <div className="flex flex-col gap-6 border-b border-hairline pb-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="flex flex-wrap gap-2">
               {filters.map((filter) => (
                 <button
                   key={filter.id}
                   type="button"
                   onClick={() => changeFilter(filter.id)}
-                  className={`rounded-full px-4 py-2 text-sm transition-colors ${
+                  aria-pressed={activeFilter === filter.id}
+                  className={`rounded-full border px-4 py-2 text-[12px] tracking-[0.04em] transition-all duration-300 ${
                     activeFilter === filter.id
-                      ? "bg-gold text-white shadow-sm"
-                      : "bg-cream-light text-muted-foreground hover:bg-gold/10"
+                      ? "border-ink bg-ink text-ivory"
+                      : "border-hairline bg-transparent text-stone hover:border-bronze/50 hover:text-ink"
                   }`}
                 >
                   {filter.label}
@@ -133,26 +147,29 @@ const Portfolio = () => {
               ))}
             </div>
 
-            <div className="relative w-full lg:w-72">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <div className="relative w-full lg:w-64">
+              <Search
+                className="absolute left-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-stone"
+                strokeWidth={1.5}
+              />
               <input
                 type="search"
                 value={keyword}
                 onChange={(event) => changeKeyword(event.target.value)}
                 placeholder="단지명 · 동네로 검색"
                 aria-label="포트폴리오 검색"
-                className="w-full rounded-full border border-gold/25 bg-cream-light/60 py-2.5 pl-9 pr-4 text-sm outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-gold focus:bg-white"
+                className="w-full border-0 border-b border-hairline bg-transparent py-2.5 pl-6 text-[13px] text-ink outline-none transition-colors placeholder:text-stone/60 focus:border-bronze"
               />
             </div>
           </div>
 
-          <p className="mb-6 text-sm text-muted-foreground">
-            전체 {portfolioCount}건 중 <span className="text-foreground">{filtered.length}건</span>
+          <p className="mt-6 text-[11px] uppercase tracking-[0.2em] text-stone">
+            전체 {portfolioCount}건 중 <span className="text-ink">{filtered.length}건</span>
             {filtered.length > shown.length ? ` · ${shown.length}건 표시 중` : ""}
           </p>
 
           {shown.length > 0 ? (
-            <div className="grid grid-cols-1 gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid grid-cols-1 gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
               {shown.map((project) => (
                 <PortfolioCard
                   key={project.id}
@@ -162,58 +179,67 @@ const Portfolio = () => {
               ))}
             </div>
           ) : (
-            <div className="py-20 text-center">
-              <p className="text-lg text-muted-foreground">
-                조건에 맞는 시공 사례가 없습니다.
+            <div className="py-24 text-center">
+              <p className="font-serif text-lg text-ink">조건에 맞는 시공 사례가 없습니다.</p>
+              <p className="mt-3 text-[13px] text-stone">
+                검색어를 줄이거나 다른 조건으로 다시 찾아보세요.
               </p>
-              <Button
-                variant="outline"
-                className="mt-5 border-gold/40"
+              <button
+                type="button"
+                className="pill-outline mt-7"
                 onClick={() => {
                   changeFilter("all");
                   changeKeyword("");
                 }}
               >
                 전체 사례로 돌아가기
-              </Button>
+              </button>
             </div>
           )}
 
           {shown.length < filtered.length && (
-            <div className="mt-14 text-center">
-              <Button
-                variant="outline"
-                className="border-gold/40 px-8 py-6 text-base hover:bg-gold/10"
+            <div className="mt-16 text-center">
+              <button
+                type="button"
+                className="pill-outline px-8 py-3.5"
                 onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
               >
                 시공 사례 더 보기 ({filtered.length - shown.length}건)
-              </Button>
+              </button>
             </div>
           )}
         </div>
       </section>
 
       {/* CTA */}
-      <section className="bg-cream-dark py-16 md:py-20">
-        <div className="container-custom text-center">
-          <h2 className="font-serif text-3xl md:text-4xl">우리 집은 어떻게 바뀔까요?</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-muted-foreground break-keep">
-            같은 평형이라도 사는 사람에 따라 집은 달라집니다. 지금 집의 조건과 가족의 생활 방식을
-            듣고, 가장 잘 어울리는 방향을 함께 그려보겠습니다.
-          </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Button asChild className="bg-gold px-8 py-6 text-base text-white hover:bg-gold-dark">
-              <Link to="/contact">상담 신청하기</Link>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              className="border-gold/40 px-8 py-6 text-base hover:bg-white/60"
-            >
-              <a href="https://blog.naver.com/laillic" target="_blank" rel="noopener noreferrer">
-                네이버 블로그 둘러보기
+      <section className="bg-espresso py-20 text-ivory md:py-24">
+        <div className="container-custom">
+          <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+            <div className="max-w-xl">
+              <p className="eyebrow-light">Next project</p>
+              <h2 className="mt-5 font-serif text-[clamp(1.7rem,3.6vw,2.5rem)] font-light leading-[1.3] tracking-editorial">
+                우리 집은 어떻게
+                <br className="hidden sm:block" /> 바뀔 수 있을까요
+              </h2>
+              <p className="mt-5 max-w-md break-keep text-[13px] leading-[1.95] text-stone-light">
+                같은 평형이라도 사는 사람에 따라 집은 달라집니다. 지금 집의 조건과 가족의 생활
+                방식을 듣고, 가장 잘 어울리는 방향을 함께 그려보겠습니다.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+              <Link to="/contact" className="pill-bronze px-8 py-3.5">
+                상담 신청하기
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <a
+                href="https://blog.naver.com/laillic"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pill border border-white/25 px-8 py-3.5 text-ivory/85 hover:border-white/60 hover:text-ivory"
+              >
+                네이버 블로그
               </a>
-            </Button>
+            </div>
           </div>
         </div>
       </section>

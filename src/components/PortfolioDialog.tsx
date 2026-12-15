@@ -15,7 +15,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
 import PortfolioImage from "@/components/PortfolioImage";
 import type { PortfolioProject } from "@/data/portfolioData";
 
@@ -34,11 +33,11 @@ const MetaItem = ({
   label: string;
   value: string;
 }) => (
-  <div className="flex items-start gap-2">
-    <Icon className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+  <div className="flex items-start gap-2.5">
+    <Icon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-bronze" strokeWidth={1.5} />
     <div className="min-w-0">
-      <dt className="text-xs text-muted-foreground">{label}</dt>
-      <dd className="text-sm font-medium leading-snug break-keep">{value}</dd>
+      <dt className="text-[10px] uppercase tracking-[0.2em] text-stone">{label}</dt>
+      <dd className="mt-1 text-[13px] font-medium leading-snug text-ink break-keep">{value}</dd>
     </div>
   </div>
 );
@@ -85,10 +84,10 @@ const PortfolioDialog = ({ project, open, onOpenChange }: PortfolioDialogProps) 
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[calc(100vw-1.25rem)] max-w-5xl max-h-[92vh] gap-0 overflow-y-auto border-gold/20 bg-cream-light p-0 sm:rounded-xl [&>button]:right-3 [&>button]:top-3 [&>button]:z-30 [&>button]:rounded-full [&>button]:bg-white/95 [&>button]:p-2 [&>button]:text-foreground [&>button]:opacity-100 [&>button]:shadow-md [&>button]:hover:bg-white">
-        <div className="grid md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+      <DialogContent className="max-h-[92vh] w-[calc(100vw-1.25rem)] max-w-5xl gap-0 overflow-y-auto rounded-none border border-hairline bg-paper p-0 shadow-2xl [&>button]:right-3 [&>button]:top-3 [&>button]:z-30 [&>button]:rounded-full [&>button]:bg-paper/95 [&>button]:p-2 [&>button]:text-ink [&>button]:opacity-100 [&>button]:hover:bg-white">
+        <div className="grid md:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
           {/* Gallery */}
-          <div className="flex flex-col bg-neutral-900">
+          <div className="flex flex-col bg-espresso">
             <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[320px] md:flex-1">
               <PortfolioImage
                 key={currentImage ?? "empty"}
@@ -105,37 +104,37 @@ const PortfolioDialog = ({ project, open, onOpenChange }: PortfolioDialogProps) 
                     type="button"
                     onClick={goPrev}
                     aria-label="이전 사진"
-                    className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-black/45 p-2 text-white transition-colors hover:bg-black/70"
+                    className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/30 text-white transition-colors hover:border-white/70 hover:bg-black/60"
                   >
-                    <ChevronLeft className="h-5 w-5" />
+                    <ChevronLeft className="h-4 w-4" />
                   </button>
                   <button
                     type="button"
                     onClick={goNext}
                     aria-label="다음 사진"
-                    className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-black/45 p-2 text-white transition-colors hover:bg-black/70"
+                    className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-black/30 text-white transition-colors hover:border-white/70 hover:bg-black/60"
                   >
-                    <ChevronRight className="h-5 w-5" />
+                    <ChevronRight className="h-4 w-4" />
                   </button>
-                  <span className="absolute bottom-2 right-3 rounded-full bg-black/55 px-2.5 py-1 text-xs text-white">
-                    {safeIndex + 1} / {total}
+                  <span className="absolute bottom-3 left-3 rounded-full bg-black/45 px-2.5 py-1 text-[11px] tracking-[0.18em] text-white/90 backdrop-blur-sm">
+                    {String(safeIndex + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
                   </span>
                 </>
               )}
             </div>
 
             {total > 1 && (
-              <div className="flex shrink-0 gap-2 overflow-x-auto bg-black/80 p-3">
+              <div className="no-scrollbar flex shrink-0 gap-2 overflow-x-auto border-t border-white/10 bg-espresso p-3">
                 {gallery.map((image, i) => (
                   <button
                     key={`${project.id}-${i}`}
                     type="button"
                     onClick={() => setIndex(i)}
                     aria-label={`${i + 1}번째 사진 보기`}
-                    className={`h-14 w-14 shrink-0 overflow-hidden rounded transition-opacity ${
+                    className={`h-14 w-14 shrink-0 overflow-hidden transition-opacity ${
                       i === safeIndex
-                        ? "ring-2 ring-gold opacity-100"
-                        : "opacity-60 hover:opacity-100"
+                        ? "opacity-100 ring-1 ring-bronze-light"
+                        : "opacity-45 hover:opacity-90"
                     }`}
                   >
                     <PortfolioImage
@@ -151,20 +150,20 @@ const PortfolioDialog = ({ project, open, onOpenChange }: PortfolioDialogProps) 
           </div>
 
           {/* Details */}
-          <div className="flex flex-col gap-5 p-6 md:p-8">
-            <DialogHeader className="space-y-2 text-left">
-              <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-gold">
+          <div className="flex flex-col gap-6 p-6 md:p-8">
+            <DialogHeader className="space-y-3 text-left">
+              <span className="text-[10px] uppercase tracking-[0.28em] text-bronze">
                 시공 사례 · {project.period}
               </span>
-              <DialogTitle className="font-serif text-2xl leading-snug md:text-[28px]">
+              <DialogTitle className="font-serif text-[22px] leading-snug tracking-editorial md:text-[26px]">
                 {project.title}
               </DialogTitle>
-              <DialogDescription className="text-sm text-muted-foreground">
+              <DialogDescription className="text-[13px] leading-[1.85] text-stone break-keep">
                 {project.description}
               </DialogDescription>
             </DialogHeader>
 
-            <dl className="grid grid-cols-2 gap-4 rounded-lg bg-white/70 p-4 ring-1 ring-gold/15">
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-5 border-y border-hairline py-5">
               <MetaItem icon={MapPin} label="위치" value={project.region || "미기재"} />
               <MetaItem icon={Ruler} label="면적" value={areaLabel} />
               <MetaItem icon={CalendarDays} label="시공 시기" value={project.period} />
@@ -173,24 +172,27 @@ const PortfolioDialog = ({ project, open, onOpenChange }: PortfolioDialogProps) 
 
             {project.previewStory ? (
               <div>
-                <h4 className="mb-2 font-serif text-lg">대표의 시공 이야기</h4>
-                <p className="whitespace-pre-line text-[15px] leading-[1.85] text-foreground/85 break-keep">
+                <h4 className="mb-3 flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-ink">
+                  <span className="h-px w-5 bg-bronze/60" />
+                  대표의 시공 이야기
+                </h4>
+                <p className="whitespace-pre-line text-[14px] leading-[1.95] text-ink-soft break-keep">
                   {project.previewStory}
                 </p>
               </div>
             ) : (
-              <p className="text-[15px] leading-[1.85] text-muted-foreground break-keep">
+              <p className="text-[14px] leading-[1.95] text-stone break-keep">
                 사진으로 남긴 {project.complexName} {project.pyeongLabel} 시공 현장입니다. 현장의
                 디테일과 전체 시공 과정은 네이버 블로그에서 이어서 보실 수 있습니다.
               </p>
             )}
 
             {chips.length > 0 && (
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1.5">
                 {chips.map((chip) => (
                   <span
                     key={chip}
-                    className="rounded-full bg-gold/10 px-3 py-1 text-xs text-[#8a6d1f]"
+                    className="rounded-full border border-hairline px-2.5 py-1 text-[10px] tracking-[0.06em] text-stone"
                   >
                     {chip}
                   </span>
@@ -198,15 +200,15 @@ const PortfolioDialog = ({ project, open, onOpenChange }: PortfolioDialogProps) 
               </div>
             )}
 
-            <Button
-              asChild
-              className="mt-auto w-full bg-gold py-6 text-[15px] text-white hover:bg-gold-dark"
+            <a
+              href={project.blogUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pill-solid mt-auto w-full py-3.5 text-[13px]"
             >
-              <a href={project.blogUrl} target="_blank" rel="noopener noreferrer">
-                네이버 블로그에서 전체 시공기 보기 ({project.photoCount}장)
-                <ExternalLink className="ml-1 h-4 w-4" />
-              </a>
-            </Button>
+              네이버 블로그에서 전체 시공기 보기 ({project.photoCount}장)
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
           </div>
         </div>
       </DialogContent>

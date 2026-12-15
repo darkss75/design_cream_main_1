@@ -16,55 +16,57 @@ const PortfolioCard = ({ project, onOpen }: PortfolioCardProps) => {
     <button
       type="button"
       onClick={() => onOpen(project)}
-      className="group block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+      className="group block w-full text-left focus:outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-bronze"
       aria-label={`${project.title} 시공 사례 자세히 보기`}
     >
-      <div className="relative overflow-hidden rounded-xl bg-cream-dark shadow-sm">
-        <div className="aspect-[4/3] overflow-hidden">
-          <PortfolioImage
-            src={project.thumbnail}
-            alt={`${project.region} ${project.complexName} ${project.pyeongLabel} 인테리어 시공 사진`}
-            label={project.complexName}
-            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-          />
-        </div>
+      <div className="relative aspect-[4/3] overflow-hidden bg-ivory-deep">
+        <PortfolioImage
+          src={project.thumbnail}
+          alt={`${project.region} ${project.complexName} ${project.pyeongLabel} 인테리어 시공 사진`}
+          label={project.complexName}
+          className="h-full w-full object-cover transition-transform duration-[1100ms] ease-out group-hover:scale-[1.06]"
+        />
 
         {project.areaPyeong ? (
-          <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-medium text-foreground shadow-sm">
+          <span className="absolute left-3 top-3 rounded-full bg-paper/85 px-2.5 py-1 text-[10px] tracking-[0.16em] text-ink backdrop-blur-sm">
             {project.pyeongLabel}
           </span>
         ) : null}
-        <span className="absolute right-3 top-3 rounded-full bg-black/45 px-2.5 py-1 text-xs text-white">
+        <span className="absolute right-3 top-3 rounded-full bg-ink/55 px-2.5 py-1 text-[10px] tracking-[0.16em] text-ivory backdrop-blur-sm">
           {project.period}
         </span>
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-black/65 via-black/10 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-          <span className="text-sm text-white">사진 {project.photoCount}장 · 시공 이야기</span>
-          <ArrowUpRight className="h-4 w-4 text-white" />
-        </div>
+        <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-ink/0 transition-colors duration-500 group-hover:bg-ink/15">
+          <span className="flex h-11 w-11 translate-y-2 items-center justify-center rounded-full border border-white/50 bg-white/10 text-white opacity-0 backdrop-blur-md transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+            <ArrowUpRight className="h-4 w-4" />
+          </span>
+        </span>
       </div>
 
-      <div className="mt-4">
-        <h3 className="font-serif text-xl leading-snug group-hover:text-gold-dark">
+      <div className="mt-4 flex items-baseline justify-between gap-3 border-b border-hairline pb-3">
+        <h3 className="font-serif text-lg leading-snug text-ink transition-colors duration-300 group-hover:text-bronze-dark">
           {project.complexName}
         </h3>
-        <p className="mt-1 text-sm text-muted-foreground">
-          {project.region}
-          {project.housingType ? ` · ${project.housingType}` : ""}
-        </p>
-        {chips.length > 0 && (
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {chips.map((chip) => (
-              <span
-                key={chip}
-                className="rounded-full bg-cream px-2.5 py-0.5 text-[11px] text-muted-foreground"
-              >
-                {chip}
-              </span>
-            ))}
-          </div>
-        )}
+        <span className="shrink-0 text-[11px] tracking-[0.16em] text-stone">
+          {project.photoCount}장
+        </span>
       </div>
+      <p className="mt-2.5 text-[12px] text-stone">
+        {project.region}
+        {project.housingType ? ` · ${project.housingType}` : ""}
+      </p>
+      {chips.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {chips.map((chip) => (
+            <span
+              key={chip}
+              className="rounded-full border border-hairline px-2.5 py-0.5 text-[10px] tracking-[0.06em] text-stone"
+            >
+              {chip}
+            </span>
+          ))}
+        </div>
+      )}
     </button>
   );
 };
