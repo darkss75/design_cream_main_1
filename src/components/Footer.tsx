@@ -5,7 +5,7 @@ const Footer = () => {
   return (
     <footer className="bg-cream-dark py-12">
       <div className="container-custom">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
           <div>
             <h2 className="text-2xl font-serif font-semibold mb-4">
               <span className="text-gold">DESIGN</span> CREAM
@@ -23,6 +23,32 @@ const Footer = () => {
                 네이버 블로그
               </a>
             </div>
+          </div>
+
+          <div>
+            <h3 className="font-medium text-lg mb-4">바로가기</h3>
+            <ul className="space-y-3 text-muted-foreground">
+              <li>
+                <NavLink to="/about" className="hover:text-gold transition-colors">
+                  회사소개
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/portfolio" className="hover:text-gold transition-colors">
+                  포트폴리오
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/services" className="hover:text-gold transition-colors">
+                  서비스안내
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/contact" className="hover:text-gold transition-colors">
+                  문의/연락처
+                </NavLink>
+              </li>
+            </ul>
           </div>
 
           <div>

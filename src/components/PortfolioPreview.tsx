@@ -1,158 +1,89 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import PortfolioImage from "@/components/PortfolioImage";
+import PortfolioDialog from "@/components/PortfolioDialog";
 import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { 
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious
-} from "@/components/ui/carousel";
-
-const portfolioItems = [
-  {
-    id: 1,
-    title: "강서 등촌마을 32평형",
-    category: "",
-    image: "/images/portfolio/main1.jpg",
-    detailImages: [
-      "/images/portfolio/detail1-1.jpg",
-      "/images/portfolio/detail1-2.jpg",
-      "/images/portfolio/detail1-3.jpg"
-    ]
-  },
-  {
-    id: 2,
-    title: "분당 이매상성아파트 46평형",
-    category: "",
-    image: "/images/portfolio/main2.jpg",
-    detailImages: [
-      "/images/portfolio/detail2-1.jpg", 
-      "/images/portfolio/detail2-2.jpg",
-      "/images/portfolio/detail2-3.jpg"
-    ]
-  },
-  {
-    id: 3,
-    title: "월계동 우남아파트 32평형",
-    category: "",
-    image: "/images/portfolio/main3.jpg",
-    detailImages: [
-      "/images/portfolio/detail3-1.jpg",
-      "/images/portfolio/detail3-2.jpg",
-      "/images/portfolio/detail3-3.jpg",
-      "/images/portfolio/detail3-4.jpg"
-    ]
-  },
-  {
-    id: 4,
-    title: "중계 10단지 24평형 ",
-    category: " ",
-    image: "/images/portfolio/main4.jpg",
-    detailImages: [
-      "/images/portfolio/detail4-1.jpg",
-      "/images/portfolio/detail4-2.jpg",
-      "/images/portfolio/detail4-3.jpg", 
-      "/images/portfolio/detail4-4.jpg"
-    ]
-  },
-];
+  featuredProjects,
+  portfolioCount,
+  type PortfolioProject,
+} from "@/data/portfolioData";
 
 const PortfolioPreview = () => {
-  const [hoveredItem, setHoveredItem] = useState<number | null>(null);
-  const [selectedItem, setSelectedItem] = useState<number | null>(null);
-
-  const handleItemClick = (itemId: number) => {
-    setSelectedItem(itemId);
-  };
-
-  const closeDialog = () => {
-    setSelectedItem(null);
-  };
-
-  const getSelectedItem = () => {
-    return portfolioItems.find(item => item.id === selectedItem);
-  };
+  const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
 
   return (
     <section className="bg-white section-padding">
       <div className="container-custom">
         <h2 className="section-title">포트폴리오</h2>
-        <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
+        <p className="mx-auto mb-12 max-w-2xl text-center text-muted-foreground break-keep">
           디자인크림이 완성한 고객님들의 소중한 공간을 소개합니다.
-          각 공간은 고객의 취향과 생활 방식을 반영하여 디자인되었습니다.
+          <br className="hidden md:block" /> 각 공간은 고객의 취향과 생활 방식을 반영해
+          디자인되었습니다.
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {portfolioItems.map((item) => (
-            <div
-              key={item.id}
-              className="group relative overflow-hidden rounded-lg cursor-pointer"
-              onMouseEnter={() => setHoveredItem(item.id)}
-              onMouseLeave={() => setHoveredItem(null)}
-              onClick={() => handleItemClick(item.id)}
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {featuredProjects.map((project) => (
+            <button
+              key={project.id}
+              type="button"
+              onClick={() => setSelectedProject(project)}
+              className="group relative overflow-hidden rounded-lg text-left shadow-sm transition-shadow hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+              aria-label={`${project.title} 시공 사례 자세히 보기`}
             >
-              <div className="aspect-[4/3] overflow-hidden">
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              <div className="aspect-[4/3] overflow-hidden bg-cream-dark">
+                <PortfolioImage
+                  src={project.thumbnail}
+                  alt={`${project.region} ${project.complexName} ${project.pyeongLabel} 인테리어`}
+                  label={project.complexName}
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
               </div>
-              <div
-                className={`absolute inset-0 bg-black/60 flex flex-col justify-end p-6 transition-opacity duration-300 ${
-                  hoveredItem === item.id ? "opacity-100" : "opacity-0"
-                }`}
-              >
-                <span className="text-gold text-sm mb-2">{item.category}</span>
-                <h3 className="text-white text-xl font-medium">{item.title}</h3>
+
+              <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-medium text-foreground shadow-sm">
+                {project.pyeongLabel}
+              </span>
+
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent p-5 pt-14">
+                <p className="flex items-center gap-1.5 text-xs text-white/80">
+                  <MapPin className="h-3.5 w-3.5" />
+                  {project.region} · {project.period}
+                </p>
+                <h3 className="mt-1 font-serif text-xl text-white">
+                  {project.complexName}
+                </h3>
+                <p className="mt-1 text-sm text-white/85">
+                  {project.family ?? project.description}
+                </p>
               </div>
-            </div>
+            </button>
           ))}
         </div>
-        
-        {/* Portfolio detail dialog */}
-        {selectedItem !== null && (
-          <Dialog open={selectedItem !== null} onOpenChange={closeDialog}>
-            <DialogContent className="sm:max-w-2xl">
-              <DialogHeader>
-                <DialogTitle className="text-xl">
-                  {getSelectedItem()?.title}
-                </DialogTitle>
-              </DialogHeader>
-              
-              <div className="mt-4">
-                <Carousel className="w-full">
-                  <CarouselContent>
-                    {getSelectedItem()?.detailImages.map((image, index) => (
-                      <CarouselItem key={index}>
-                        <div className="aspect-[4/3] overflow-hidden rounded-md">
-                          <img 
-                            src={image} 
-                            alt={`${getSelectedItem()?.title} - 이미지 ${index+1}`}
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
-                      </CarouselItem>
-                    ))}
-                  </CarouselContent>
-                  <CarouselPrevious className="left-2" />
-                  <CarouselNext className="right-2" />
-                </Carousel>
-                
-                <div className="mt-4 text-center text-muted-foreground">
-                  <p>{getSelectedItem()?.category}</p>
-                </div>
-              </div>
-            </DialogContent>
-          </Dialog>
-        )}
+
+        <div className="mt-12 text-center">
+          <Button
+            asChild
+            className="bg-gold px-8 py-6 text-lg text-white hover:bg-gold-dark"
+          >
+            <Link to="/portfolio">
+              포트폴리오 전체보기 ({portfolioCount}개 시공 사례)
+              <ArrowRight className="ml-1 h-4 w-4" />
+            </Link>
+          </Button>
+          <p className="mt-4 text-sm text-muted-foreground">
+            네이버 블로그에 기록된 실제 시공 현장을 사진과 이야기로 정리했습니다.
+          </p>
+        </div>
       </div>
+
+      <PortfolioDialog
+        project={selectedProject}
+        open={selectedProject !== null}
+        onOpenChange={(open) => {
+          if (!open) setSelectedProject(null);
+        }}
+      />
     </section>
   );
 };

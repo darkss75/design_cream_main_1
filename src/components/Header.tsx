@@ -71,6 +71,16 @@ const Header = () => {
             서비스안내
           </NavLink>
           <NavLink
+            to="/portfolio"
+            className={({ isActive }) =>
+              `font-medium hover:text-gold transition-colors ${
+                isActive ? "text-gold" : ""
+              }`
+            }
+          >
+            포트폴리오
+          </NavLink>
+          <NavLink
             to="/contact"
             className={({ isActive }) =>
               `font-medium hover:text-gold transition-colors ${
@@ -115,6 +125,13 @@ const Header = () => {
               onClick={closeMenu}
             >
               서비스안내
+            </NavLink>
+            <NavLink
+              to="/portfolio"
+              className="font-medium hover:text-gold"
+              onClick={closeMenu}
+            >
+              포트폴리오
             </NavLink>
             <NavLink
               to="/contact"
