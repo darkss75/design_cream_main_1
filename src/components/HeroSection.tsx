@@ -85,7 +85,7 @@ const HeroSection = () => {
         <div className="flex flex-1 items-end pb-28 pt-32 sm:items-center sm:pb-24">
           <div className="container-custom">
             <div key={currentSlide} className="max-w-2xl text-white">
-              <p className="eyebrow-light flex animate-fade-in items-center gap-3 opacity-0 [animation-delay:80ms]">
+              <p className="flex animate-fade-in items-center gap-3 text-[11px] font-medium uppercase tracking-[0.32em] text-ivory/80 opacity-0 [animation-delay:80ms]">
                 <span className="h-px w-8 bg-bronze-light/70" />
                 {slide.kicker}
               </p>
