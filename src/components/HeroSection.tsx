@@ -15,7 +15,7 @@ const slides = [
   },
   {
     image:
-      "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=2400&q=80",
+      "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=2400&q=80",
     kicker: "Design Practice",
     title: "18년의 노하우로",
     subtitle: "고객의 라이프스타일을 디자인합니다",
@@ -85,7 +85,8 @@ const HeroSection = () => {
         <div className="flex flex-1 items-end pb-28 pt-32 sm:items-center sm:pb-24">
           <div className="container-custom">
             <div key={currentSlide} className="max-w-2xl text-white">
-              <p className="eyebrow-light animate-fade-in opacity-0 [animation-delay:80ms]">
+              <p className="eyebrow-light flex animate-fade-in items-center gap-3 opacity-0 [animation-delay:80ms]">
+                <span className="h-px w-8 bg-bronze-light/70" />
                 {slide.kicker}
               </p>
 
@@ -95,7 +96,7 @@ const HeroSection = () => {
                 <span className="text-white/90">{slide.subtitle}</span>
               </h1>
 
-              <p className="mt-7 max-w-md animate-fade-in break-keep text-[14px] leading-[1.95] text-white/70 opacity-0 [animation-delay:320ms] sm:text-[15px]">
+              <p className="mt-7 max-w-md animate-fade-in break-keep text-[14px] leading-[1.95] text-white/80 opacity-0 [animation-delay:320ms] sm:text-[15px]">
                 {slide.description}
               </p>
 
@@ -106,8 +107,7 @@ const HeroSection = () => {
                 </Link>
                 <Link to="/portfolio" className="pill-ghost-light px-7 py-3.5">
                   시공 사례 보기
-                </Link>
-              </div>
+                </Link>              </div>
             </div>
           </div>
         </div>
