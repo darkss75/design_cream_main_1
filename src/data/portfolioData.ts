@@ -1001,8 +1001,8 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     "id": "dc-223570770750",
     "logNo": 223570770750,
-    "title": "강서구 등촌동 **아파트 32평",
-    "complexName": "강서구 등촌동 **아파트",
+    "title": "강서구 등촌동 아파트 32평",
+    "complexName": "강서구 등촌동 아파트",
     "region": "강서구 등촌동",
     "district": "강서구",
     "dong": "등촌동",
@@ -1012,7 +1012,7 @@ export const portfolioProjects: PortfolioProject[] = [
     "pyeongLabel": "32평",
     "family": "신혼부부",
     "period": "2024.05",
-    "description": "강서구 등촌동 강서구 등촌동 **아파트 32평 아파트 시공 현장",
+    "description": "강서구 등촌동 강서구 등촌동 아파트 32평 아파트 시공 현장",
     "concept": null,
     "highlights": [
       "대면형주방",

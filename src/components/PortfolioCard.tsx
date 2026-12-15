@@ -29,9 +29,11 @@ const PortfolioCard = ({ project, onOpen }: PortfolioCardProps) => {
           />
         </div>
 
-        <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-medium text-foreground shadow-sm">
-          {project.pyeongLabel}
-        </span>
+        {project.areaPyeong ? (
+          <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-xs font-medium text-foreground shadow-sm">
+            {project.pyeongLabel}
+          </span>
+        ) : null}
         <span className="absolute right-3 top-3 rounded-full bg-black/45 px-2.5 py-1 text-xs text-white">
           {project.period}
         </span>
